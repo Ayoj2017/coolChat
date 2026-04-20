@@ -1,0 +1,357 @@
+/* Global theme variables and page-wide visual defaults. */
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #1d1a16;
+  background:
+    radial-gradient(circle at top left, rgba(237, 164, 79, 0.35), transparent 30%),
+    linear-gradient(145deg, #f4eee4 0%, #e2ddd2 50%, #d8e3de 100%);
+  line-height: 1.4;
+  font-weight: 400;
+  color-scheme: light;
+}
+
+/* Make width and height calculations easier to reason about across the app. */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove default page spacing and let the app fill the full screen height. */
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Form controls inherit the same font so the UI feels consistent. */
+button,
+input,
+summary {
+  font: inherit;
+}
+
+/* Shared button styling used across auth, sidebar, and message actions. */
+button {
+  border: none;
+  border-radius: 999px;
+  background: #1f6f5b;
+  color: white;
+  padding: 0.85rem 1.2rem;
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+/* Slight motion makes buttons feel more responsive on hover. */
+button:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+/* Shared input styling for sign-in, group creation, and the message composer. */
+input {
+  width: 100%;
+  border: 1px solid rgba(29, 26, 22, 0.15);
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Ensure the React mount node can stretch to full viewport height. */
+#root {
+  min-height: 100vh;
+}
+
+/* Top-level shells for both the auth page and the signed-in chat layout. */
+.auth-shell,
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* Two-column landing page: hero on the left, sign-in card on the right. */
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Shared glass-like card treatment used by the main content surfaces. */
+.hero-panel,
+.card,
+.chat-panel {
+  border: 1px solid rgba(29, 26, 22, 0.09);
+  background: rgba(255, 251, 246, 0.82);
+  box-shadow: 0 22px 60px rgba(74, 53, 33, 0.12);
+  backdrop-filter: blur(20px);
+}
+
+/* Large intro panel shown before sign-in. */
+.hero-panel {
+  padding: 3rem;
+  border-radius: 32px;
+}
+
+/* Shared headline scale for the landing hero and active chat title. */
+.hero-panel h1,
+.chat-header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* Support text under the big auth headline. */
+.hero-copy {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+/* Sign-in form card layout. */
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 460px;
+  padding: 2rem;
+  border-radius: 28px;
+}
+
+/* Stack labels and group form controls with consistent spacing. */
+.auth-card label,
+.group-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Small uppercase helper label used in several headers. */
+.eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: #7a5a30;
+}
+
+/* Small informational text styles reused across success, error, and muted states. */
+.invite-banner,
+.success-text,
+.error-text,
+.muted-text {
+  font-size: 0.95rem;
+}
+
+/* Inline banner spacing used above the message list for request errors. */
+.inline-banner {
+  padding: 0 1.6rem;
+}
+
+/* Positive feedback color for invites and successful actions. */
+.invite-banner,
+.success-text {
+  color: #145949;
+}
+
+/* Error color for failed API actions and validation feedback. */
+.error-text {
+  color: #a13b2a;
+}
+
+/* Muted helper text for secondary information. */
+.muted-text {
+  color: #675d52;
+}
+
+/* Signed-in layout: left sidebar plus main chat area. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+/* Sidebar stacks cards vertically. */
+.sidebar {
+  display: grid;
+  gap: 16px;
+}
+
+/* Shared padding and rounded corners for sidebar content blocks. */
+.brand-card,
+.section-card {
+  padding: 1.25rem;
+  border-radius: 28px;
+}
+
+/* Tighten heading spacing inside cards. */
+.brand-card h2,
+.section-heading h3 {
+  margin: 0;
+}
+
+/* Button row for invite and sign-out actions. */
+.sidebar-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+/* Secondary button style used for less prominent actions. */
+.ghost-button {
+  background: rgba(29, 26, 22, 0.07);
+  color: #1d1a16;
+}
+
+/* Reusable vertical list styling for chats, contacts, and group checkboxes. */
+.chat-list,
+.contact-list,
+.checkbox-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+/* Shared card-like row styling for list items and add-member actions. */
+.chat-list-item,
+.contact-list button,
+.checkbox-card,
+.member-picker-body button {
+  display: grid;
+  gap: 0.2rem;
+  text-align: left;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #1d1a16;
+  padding: 0.9rem 1rem;
+}
+
+/* Highlight the currently selected chat in the sidebar. */
+.chat-list-item.active {
+  background: #1f6f5b;
+  color: white;
+}
+
+/* Put the checkbox next to the contact label in the group creator. */
+.checkbox-card {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+/* Prevent the checkbox from stretching full width like text inputs do. */
+.checkbox-card input {
+  width: auto;
+}
+
+/* Main chat surface divided into header, scrollable messages, and composer. */
+.chat-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-radius: 34px;
+  min-height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
+/* Shared padding for the chat header and bottom composer section. */
+.chat-header,
+.composer-shell {
+  padding: 1.4rem 1.6rem;
+}
+
+/* Top bar for the active conversation details and add-members control. */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  border-bottom: 1px solid rgba(29, 26, 22, 0.08);
+}
+
+/* Turn the details summary into a cleaner inline action trigger. */
+.member-picker summary {
+  list-style: none;
+  cursor: pointer;
+  color: #1f6f5b;
+}
+
+/* Dropdown body for available members that can be added to a group. */
+.member-picker-body {
+  display: grid;
+  gap: 10px;
+  margin-top: 0.8rem;
+  min-width: 180px;
+}
+
+/* Scrollable message area that grows to fill the available middle space. */
+.messages-panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* Base style for each chat bubble. */
+.message-bubble {
+  max-width: min(70%, 560px);
+  padding: 1rem 1.1rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Outgoing messages are right-aligned and use the brand color. */
+.message-bubble.outgoing {
+  margin-left: auto;
+  background: #1f6f5b;
+  color: white;
+}
+
+/* Tight message paragraph spacing keeps the bubble compact. */
+.message-bubble p {
+  margin: 0.45rem 0;
+}
+
+/* Smaller timestamp styling inside each message bubble. */
+.message-bubble span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Visual divider between message history and composer. */
+.composer-shell {
+  border-top: 1px solid rgba(29, 26, 22, 0.08);
+}
+
+/* Message input plus send button layout. */
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+/* Reserve space for typing feedback so the composer does not jump. */
+.typing-line {
+  min-height: 1.4rem;
+  margin-bottom: 0.35rem;
+  color: #675d52;
+}
+
+/* Centered empty and loading states used in a few parts of the UI. */
+.center-panel,
+.empty-state {
+  display: grid;
+  place-items: center;
+  color: #675d52;
+}
+
+.center-panel {
+  min-height: 100vh;
+}
+
+/* Collapse the two-column layouts into a single column on smaller screens. */
+@media (max-width: 960px) {
+  .auth-shell,
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-panel {
+    min-height: auto;
+  }
+}
